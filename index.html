@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hợp tác Truyền thông | Báo Lao Động</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#E3000F', // Màu đỏ Báo Lao Động
+                        'brand-dark': '#1F2937',
+                        'brand-gray': '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(31, 41, 55, 0.95), rgba(31, 41, 55, 0.7));
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .stats-bg {
+            background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+        }
+        .stats-overlay {
+            background-color: rgba(31, 41, 55, 0.9);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-white">
+
+    <!-- SECTION 1 – HEADER -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="#">
+                    <img src="images/logo_laodong.png" alt="Báo Lao Động" class="h-11 w-auto object-contain">
+                </a>
+                <div class="hidden md:block h-6 w-px bg-gray-300"></div>
+                <span class="hidden md:block font-bold text-gray-700 uppercase tracking-wide text-sm">Hợp tác Truyền thông</span>
+            </div>
+            
+            <nav class="hidden lg:flex items-center space-x-8 font-medium text-sm">
+                <a href="#vi-sao" class="text-gray-600 hover:text-brand-red transition">Giới thiệu</a>
+                <a href="#san-pham" class="text-gray-600 hover:text-brand-red transition">Sản phẩm</a>
+                <a href="#su-kien" class="text-gray-600 hover:text-brand-red transition">Sự kiện & Hội thảo</a>
+                <a href="#case-study" class="text-gray-600 hover:text-brand-red transition">Case Study</a>
+                <a href="#lien-he" class="text-gray-600 hover:text-brand-red transition">Liên hệ</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="#lien-he" class="hidden md:block text-sm font-semibold text-gray-700 hover:text-brand-red">Nhận tư vấn</a>
+                <a href="#lien-he" class="hidden sm:inline-block border border-brand-red text-brand-red hover:bg-brand-red hover:text-white px-5 py-2.5 rounded-md text-sm font-semibold transition shadow-sm">Đặt báo in</a>
+                <a href="#media-kit" class="hidden sm:inline-block bg-brand-red hover:bg-red-700 text-white px-5 py-2.5 rounded-md text-sm font-semibold transition shadow-md">Tải Media Kit</a>
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700 hover:text-brand-red focus:outline-none p-2" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Drawer -->
+        <div id="mobile-menu-drawer" class="fixed inset-0 bg-brand-dark/50 backdrop-blur-sm z-50 translate-x-full transition-transform duration-300 ease-in-out lg:hidden" aria-hidden="true">
+            <div class="absolute right-0 top-0 bottom-0 w-80 bg-white shadow-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
+                    <span class="font-serif font-black text-brand-red text-xl uppercase">Menu</span>
+                    <button id="mobile-menu-close" class="text-gray-500 hover:text-brand-red p-2" aria-label="Close menu">
+                        <i class="fa-solid fa-xmark text-2xl"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col space-y-6 text-base font-semibold text-gray-700">
+                    <a href="#vi-sao" class="hover:text-brand-red transition">Giới thiệu</a>
+                    <a href="#san-pham" class="hover:text-brand-red transition">Sản phẩm</a>
+                    <a href="#su-kien" class="hover:text-brand-red transition">Sự kiện & Hội thảo</a>
+                    <a href="#case-study" class="hover:text-brand-red transition">Case Study</a>
+                    <a href="#lien-he" class="hover:text-brand-red transition">Liên hệ</a>
+                </nav>
+                <div class="mt-auto border-t border-gray-100 pt-6 space-y-4">
+                    <a href="#lien-he" class="block text-center text-sm font-semibold text-gray-700 hover:text-brand-red py-2">Nhận tư vấn</a>
+                    <a href="#lien-he" class="block text-center border border-brand-red text-brand-red hover:bg-brand-red hover:text-white py-3 rounded-md text-sm font-semibold transition shadow-sm">Đặt báo in</a>
+                    <a href="#media-kit" class="block text-center bg-brand-red hover:bg-red-700 text-white py-3 rounded-md text-sm font-semibold transition shadow-md">Tải Media Kit</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 2 – HERO BANNER -->
+    <section class="relative pt-32 pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Sự kiện hội thảo" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight mb-6">
+                    Cổng Hợp tác Truyền thông chính thức của Báo Lao Động
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed">
+                    Đồng hành cùng doanh nghiệp, địa phương và tổ chức trong các chiến dịch truyền thông thương hiệu, truyền thông chính sách, sự kiện, hội thảo và nội dung đa nền tảng.
+                </p>
+                <ul class="space-y-3 mb-10 text-gray-200">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-red"></i> Hệ sinh thái truyền thông báo chí – số – sự kiện</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-red"></i> Giải pháp hợp tác linh hoạt, phù hợp từng mục tiêu</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand-red"></i> Kết nối uy tín xã hội với hiệu quả truyền thông</li>
+                </ul>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#lien-he" class="bg-brand-red hover:bg-red-700 text-white px-8 py-3.5 rounded-md font-semibold transition text-center">Đăng ký tư vấn hợp tác</a>
+                    <a href="#san-pham" class="bg-transparent border border-white hover:bg-white/10 text-white px-8 py-3.5 rounded-md font-semibold transition text-center">Xem các gói dịch vụ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 – VÌ SAO HỢP TÁC VỚI BÁO LAO ĐỘNG (LỊCH SỬ & THÀNH TÍCH) -->
+    <section id="vi-sao" class="py-20 bg-brand-gray">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Vị thế thương hiệu</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-4">Vì sao hợp tác với Báo Lao Động?</h3>
+                <p class="text-gray-600 text-lg">Cơ quan báo chí chính thống với bề dày lịch sử và mạng lưới kết nối sâu rộng trong xã hội.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Box 1 -->
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-red-50 text-brand-red rounded-lg flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-newspaper"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Tiên phong Báo in (1929)</h4>
+                    <p class="text-gray-600 leading-relaxed">Là tờ báo có tuổi đời lâu nhất trong nền Báo chí Cách mạng Việt Nam (ra số đầu tiên 14.08.1929). Cơ quan chủ quản: Tổng Liên đoàn LĐVN & UBTW MTTQVN.</p>
+                </div>
+                <!-- Box 2 -->
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-red-50 text-brand-red rounded-lg flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Tiên phong Báo điện tử (1999)</h4>
+                    <p class="text-gray-600 leading-relaxed">Khẳng định tầm nhìn dẫn đầu khi trở thành một trong những cơ quan báo chí đầu tiên xuất bản báo điện tử tại Việt Nam (ra mắt ngày 19.05.1999).</p>
+                </div>
+                <!-- Box 3 -->
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-red-50 text-brand-red rounded-lg flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-medal"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Bề dày thành tích cao quý</h4>
+                    <p class="text-gray-600 leading-relaxed">Vinh dự nhận danh hiệu Anh Hùng Lao động (2009), Huân chương Độc lập Hạng Nhất (1999, 2014) và Huân chương Lao động Hạng Nhất (1978, 2019, 2024).</p>
+                </div>
+                <!-- Box 4 -->
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-red-50 text-brand-red rounded-lg flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-globe"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Tầm vóc Quốc tế</h4>
+                    <p class="text-gray-600 leading-relaxed">Báo Lao Động vinh dự được bình chọn vào Top 250 tờ báo nổi tiếng Thế giới tại Triển lãm báo chí quốc tế Paris năm 1995.</p>
+                </div>
+                <!-- Box 5 -->
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-red-50 text-brand-red rounded-lg flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-people-group"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Năng lực Tổ chức Sự kiện</h4>
+                    <p class="text-gray-600 leading-relaxed">Đồng hành tổ chức hội thảo, diễn đàn, tọa đàm, lễ vinh danh, chương trình xã hội. Cung cấp giải pháp may đo từ ngắn hạn đến dài hạn.</p>
+                </div>
+                <!-- Box 6 -->
+                <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm card-hover">
+                    <div class="w-12 h-12 bg-red-50 text-brand-red rounded-lg flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Kết nối giá trị xã hội</h4>
+                    <p class="text-gray-600 leading-relaxed">Không chỉ truyền thông thương hiệu mà còn lan tỏa trách nhiệm xã hội, phát triển bền vững và mang lại giá trị thiết thực cho cộng đồng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4 – SỐ LIỆU NỔI BẬT (TRAFFIC) -->
+    <section class="py-20 relative stats-bg">
+        <div class="absolute inset-0 stats-overlay"></div>
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-serif font-bold text-white mb-4">Sức mạnh Hệ sinh thái số</h3>
+                <p class="text-gray-300">Những chỉ số biết nói khẳng định năng lực tiếp cận độc giả đa nền tảng.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-black text-brand-red mb-3">2,5 Tỷ</div>
+                    <div class="text-white font-medium text-lg mb-1">Lượt truy cập/năm</div>
+                    <div class="text-gray-400 text-sm">Hệ thống laodong.vn & Chuyên trang</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-black text-brand-red mb-3">700M+</div>
+                    <div class="text-white font-medium text-lg mb-1">Người dùng/năm</div>
+                    <div class="text-gray-400 text-sm">Độc giả trung thành đa nền tảng</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-black text-brand-red mb-3">08</div>
+                    <div class="text-white font-medium text-lg mb-1">Ngôn ngữ Toàn cầu</div>
+                    <div class="text-gray-400 text-sm">Việt, Anh, Pháp, Nga, Trung, Tây Ban Nha...</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-black text-brand-red mb-3">1,2M</div>
+                    <div class="text-white font-medium text-lg mb-1">Subs YouTube <span class="text-yellow-400"><i class="fa-solid fa-star"></i></span></div>
+                    <div class="text-gray-400 text-sm">81 triệu Views, 2.8 triệu giờ xem</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-black text-brand-red mb-3">718K+</div>
+                    <div class="text-white font-medium text-lg mb-1">Follower Facebook</div>
+                    <div class="text-gray-400 text-sm">Reach 1.5 tỷ/năm, 9.1 triệu tương tác</div>
+                </div>
+                <div class="p-6">
+                    <div class="text-4xl md:text-5xl font-black text-brand-red mb-3">324K</div>
+                    <div class="text-white font-medium text-lg mb-1">Follower TikTok</div>
+                    <div class="text-gray-400 text-sm">Tổng 7 triệu lượt Thích (Likes)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5 – NHÓM SẢN PHẨM / DỊCH VỤ -->
+    <section id="san-pham" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Hệ sinh thái</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-4">Các dạng thức Sản phẩm Truyền thông</h3>
+                <p class="text-gray-600 text-lg">Được phân loại theo định dạng để đối tác dễ dàng định vị nhu cầu hợp tác.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- SP 1 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover group flex flex-col h-full">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Banner" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col bg-white">
+                        <h4 class="text-xl font-bold text-brand-dark mb-2">1. Sản phẩm Hiển thị</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">(Display Ads & Banner)</p>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            <strong>Đa nền tảng:</strong> PC và Mobile.<br>
+                            <strong>Đa vị trí đắc địa:</strong> Cụm tin trang chủ (Cover, Right/Left/Under), Masthead, Top Banner, Sticky Banner, In-Article (Quảng cáo trong bài), và dưới tin bài liên quan.
+                        </p>
+                        <a href="#" class="text-brand-red font-semibold text-sm hover:underline mt-auto">Xem chi tiết <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- SP 2 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover group flex flex-col h-full">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nội dung" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col bg-white">
+                        <h4 class="text-xl font-bold text-brand-dark mb-2">2. Nội dung & Tài trợ</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">(PR & Native Ads)</p>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            <strong>Bài PR tiêu chuẩn:</strong> Tin vắn, Tin sâu, Tin ảnh.<br>
+                            <strong>Đa phương tiện (Multimedia):</strong> E-magazine, Visual Story, Infographic, Tích hợp Photo/Video/Podcast.<br>
+                            <strong>Tài trợ chuyên trang:</strong> Kinh doanh, BĐS, Sức khỏe, Du lịch...
+                        </p>
+                        <a href="#" class="text-brand-red font-semibold text-sm hover:underline mt-auto">Xem chi tiết <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- SP 3 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover group flex flex-col h-full">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col bg-white">
+                        <h4 class="text-xl font-bold text-brand-dark mb-2">3. Truyền hình & Media</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">(Talkshow / Video / Studio)</p>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            <strong>Tọa đàm (Talkshow):</strong> Tổ chức, ghi hình trực tiếp (30-90p).<br>
+                            <strong>Sản xuất Video:</strong> Tin vắn, phóng sự, phim tài liệu.<br>
+                            <strong>Dịch vụ Trường quay:</strong> Thực & Ảo (2.5D, 3D AR/VR) kèm ekip.<br>
+                            <strong>Tài trợ Video:</strong> TVC, Logo, Panel...
+                        </p>
+                        <a href="#" class="text-brand-red font-semibold text-sm hover:underline mt-auto">Xem chi tiết <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- SP 4 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover group flex flex-col h-full">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col bg-white">
+                        <h4 class="text-xl font-bold text-brand-dark mb-2">4. Khai thác Mạng xã hội</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">(Social Media Marketing)</p>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            Đăng tải nội dung, Video ngắn, Album ảnh trên các nền tảng mạng xã hội lớn: Facebook, TikTok.<br>
+                            Tổ chức Livestream trực tuyến và ghim Video trên hệ thống YouTube / Fanpage chính thức của Báo Lao Động.
+                        </p>
+                        <a href="#" class="text-brand-red font-semibold text-sm hover:underline mt-auto">Xem chi tiết <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- SP 5 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover group flex flex-col h-full">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Báo in" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col bg-white">
+                        <h4 class="text-xl font-bold text-brand-dark mb-2">5. Giải pháp Báo In</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">(Báo Giấy truyền thống)</p>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            Quảng cáo và đăng tải nội dung trên ấn phẩm Báo Lao Động hàng ngày (6 kỳ/tuần) và Báo cuối tuần (1 kỳ/tuần).<br>
+                            Cung cấp đa dạng định dạng: Cả trang, nửa trang, 1/4 trang, chân trang, tin ảnh...
+                        </p>
+                        <a href="#" class="text-brand-red font-semibold text-sm hover:underline mt-auto">Xem chi tiết <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- SP 6 -->
+                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover group flex flex-col h-full">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bản quyền & Sự kiện" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col bg-white">
+                        <h4 class="text-xl font-bold text-brand-dark mb-2">6. Bản quyền & Sự kiện</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-4">(Event & Content Copyright)</p>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            <strong>Bản quyền nội dung:</strong> Cấp quyền trích dẫn (bài lẻ/thuê bao) cho website, trang tin tổng hợp.<br>
+                            <strong>Đồng hành sự kiện:</strong> Tài trợ các Sự kiện Quốc gia thường niên (Vinh quang Việt Nam, Doanh nghiệp tiêu biểu vì NLĐ...).
+                        </p>
+                        <a href="#" class="text-brand-red font-semibold text-sm hover:underline mt-auto">Xem chi tiết <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6 – CÁC GÓI HỢP TÁC TIÊU BIỂU (GIỮ NGUYÊN GIAO DIỆN GỐC) -->
+    <section class="py-20 bg-brand-gray border-y border-gray-200">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h3 class="text-3xl font-serif font-bold text-brand-dark mb-4">Các gói hợp tác tiêu biểu</h3>
+                <p class="text-gray-600 text-lg">Thiết kế tối ưu theo từng mục tiêu chiến dịch của Quý đơn vị.</p>
+            </div>
+            
+            <!-- Horizontal scroll for packages on mobile/tablet -->
+            <div class="flex overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar gap-6 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0 lg:gap-4">
+                
+                <!-- Gói 1 -->
+                <div class="min-w-[280px] lg:min-w-0 bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition snap-center flex flex-col">
+                    <h4 class="font-bold text-lg text-brand-dark mb-1">Gói 1</h4>
+                    <p class="text-brand-red font-semibold text-sm mb-4">Truyền thông cơ bản</p>
+                    <p class="text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">Tăng hiện diện truyền thông trong thời gian ngắn.</p>
+                    <ul class="space-y-3 mb-6 text-sm text-gray-700 flex-grow">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 3 bài PR tiêu chuẩn</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 1 banner hiển thị (2 tuần)</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 3 post Social Media</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Báo cáo nghiệm thu</li>
+                    </ul>
+                    <a href="#lien-he" class="block w-full py-2.5 px-4 text-center text-sm font-semibold text-brand-red border border-brand-red rounded hover:bg-brand-red hover:text-white transition mt-auto">Nhận đề xuất</a>
+                </div>
+
+                <!-- Gói 2 -->
+                <div class="min-w-[280px] lg:min-w-0 bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition snap-center flex flex-col">
+                    <h4 class="font-bold text-lg text-brand-dark mb-1">Gói 2</h4>
+                    <p class="text-brand-red font-semibold text-sm mb-4">Ra mắt dự án/SP</p>
+                    <p class="text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">Chiến dịch truyền thông tập trung, tạo tiếng vang.</p>
+                    <ul class="space-y-3 mb-6 text-sm text-gray-700 flex-grow">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 5 bài nội dung chuyên sâu</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 1 bài phỏng vấn Lãnh đạo</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 1 Video clip ngắn (Tin ảnh)</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Social Amplification</li>
+                    </ul>
+                    <a href="#lien-he" class="block w-full py-2.5 px-4 text-center text-sm font-semibold text-brand-red border border-brand-red rounded hover:bg-brand-red hover:text-white transition mt-auto">Nhận đề xuất</a>
+                </div>
+
+                <!-- Gói 3 -->
+                <div class="min-w-[280px] lg:min-w-0 bg-brand-dark text-white border-none rounded-xl p-6 shadow-lg relative transform lg:-translate-y-4 snap-center flex flex-col">
+                    <div class="absolute top-0 right-0 bg-brand-red text-white text-[10px] font-bold px-2 py-1 uppercase rounded-bl-lg">Phổ biến</div>
+                    <h4 class="font-bold text-lg mb-1">Gói 3</h4>
+                    <p class="text-brand-red font-semibold text-sm mb-4">Truyền thông Sự kiện</p>
+                    <p class="text-xs text-gray-400 mb-4 pb-4 border-b border-gray-700">Tổ chức hội thảo, diễn đàn, lễ công bố.</p>
+                    <ul class="space-y-3 mb-6 text-sm text-gray-200 flex-grow">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-red mt-1"></i> Tuyến bài Trước-Trong-Sau</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-red mt-1"></i> Bài tường thuật trực tiếp</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-red mt-1"></i> Album ảnh chất lượng cao</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-brand-red mt-1"></i> Video recap sự kiện</li>
+                    </ul>
+                    <a href="#lien-he" class="block w-full py-2.5 px-4 text-center text-sm font-bold bg-brand-red text-white rounded hover:bg-red-700 transition mt-auto">Nhận đề xuất</a>
+                </div>
+
+                <!-- Gói 4 -->
+                <div class="min-w-[280px] lg:min-w-0 bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition snap-center flex flex-col">
+                    <h4 class="font-bold text-lg text-brand-dark mb-1">Gói 4</h4>
+                    <p class="text-brand-red font-semibold text-sm mb-4">Chính sách/Chuyên đề</p>
+                    <p class="text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">Dành cho bộ, ngành, địa phương, hiệp hội.</p>
+                    <ul class="space-y-3 mb-6 text-sm text-gray-700 flex-grow">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Tuyến bài E-Magazine</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Tổ chức Tọa đàm chuyên gia</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Phân tích chính sách</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Truyền thông đa kênh</li>
+                    </ul>
+                    <a href="#lien-he" class="block w-full py-2.5 px-4 text-center text-sm font-semibold text-brand-red border border-brand-red rounded hover:bg-brand-red hover:text-white transition mt-auto">Nhận đề xuất</a>
+                </div>
+
+                <!-- Gói 5 -->
+                <div class="min-w-[280px] lg:min-w-0 bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition snap-center flex flex-col">
+                    <h4 class="font-bold text-lg text-brand-dark mb-1">Gói 5</h4>
+                    <p class="text-brand-red font-semibold text-sm mb-4">Đồng hành Chiến lược</p>
+                    <p class="text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">Hợp tác toàn diện dài hạn từ 6-12 tháng.</p>
+                    <ul class="space-y-3 mb-6 text-sm text-gray-700 flex-grow">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> KH nội dung định kỳ</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Hiện diện thương hiệu (Masthead)</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Tham gia tài trợ sự kiện lớn</li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Tư vấn xử lý khủng hoảng</li>
+                    </ul>
+                    <a href="#lien-he" class="block w-full py-2.5 px-4 text-center text-sm font-semibold text-brand-red border border-brand-red rounded hover:bg-brand-red hover:text-white transition mt-auto">Nhận đề xuất</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7 – SỰ KIỆN -->
+    <section id="su-kien" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h3 class="text-3xl font-serif font-bold text-brand-dark mb-4">Sự kiện, Hội thảo & Diễn đàn</h3>
+                    <p class="text-gray-600">Khẳng định năng lực tổ chức chuyên nghiệp, quy mô quốc gia của Báo Lao Động.</p>
+                </div>
+                <div class="hidden md:flex gap-2">
+                    <button id="slider-prev-btn" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red transition focus:outline-none" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button id="slider-next-btn" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-brand-red hover:text-white hover:border-brand-red transition focus:outline-none" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div id="events-slider" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar gap-6 pb-6">
+                <!-- Event: Vinh Quang Việt Nam (Thực tế) -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/vinh_quang_viet_nam.jpg" alt="Vinh Quang Việt Nam" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-amber-600 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Lễ Vinh danh</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Chương trình Vinh Quang Việt Nam</h4>
+                        <a href="https://laodong.vn/tags/vinh-quang-viet-nam-42032.ldo" target="_blank" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event: Doanh nghiệp Tiêu biểu vì Người lao động (Thực tế) -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/doanh_nghiep_vi_nguoi_lao_dong.jpg" alt="Doanh nghiệp Tiêu biểu vì Người lao động" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-green-700 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Bảng xếp hạng</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Doanh nghiệp Tiêu biểu vì Người lao động</h4>
+                        <a href="https://laodong.vn/tags/doanh-nghiep-tieu-bieu-vi-nguoi-lao-dong-167712.ldo" target="_blank" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 1: Thực tế -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/ngay_mai_dien_ra_hoi_thao_xay_dung_mii_truong_an_toan_nang_c_1.jpeg" alt="Hội thảo Môi trường An toàn" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-brand-red px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Hội thảo</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Môi trường An toàn - Năng suất Lao động</h4>
+                        <a href="#" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Event 2: Thực tế -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/hoi_thao_thue_va_nen_tai_chinh_lanh_manh_cho_su_phat_trien_b_1.jpg" alt="Hội thảo Thuế" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-blue-600 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Tọa đàm</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Thuế & Nền tài chính phát triển bền vững</h4>
+                        <a href="#" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 3: Thực tế -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/hoi_thao_tao_dong_luc_nang_hang_thi_truong_chung_khoan_1.jpg" alt="Chứng khoán" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-yellow-600 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Diễn đàn</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Tạo động lực nâng hạng thị trường chứng khoán</h4>
+                        <a href="#" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 4: Thực tế -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/bat_dong_san_24h_bao_lao_dong_to_chuc_hoi_thao_tang_toc_lam__1.jpg" alt="Bất động sản" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-green-600 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Hội thảo</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Bất động sản 24h: Tăng tốc phát triển lành mạnh</h4>
+                        <a href="#" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 5: Thực tế mới -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/bo_tai_chinh_san_sang_di_dau_nhung_khing_di_mot_minh_de_som__1.jpg" alt="Bộ Tài chính" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-purple-600 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Hội thảo</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Bộ Tài chính sẵn sàng đi đầu để nâng hạng thị trường</h4>
+                        <a href="#" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 6: Thực tế mới -->
+                <div class="w-[290px] md:w-[340px] flex-shrink-0 snap-start group rounded-xl overflow-hidden relative cursor-pointer shadow-md">
+                    <div class="h-72 overflow-hidden bg-gray-900">
+                        <img src="images/ngay_mai_bao_lao_dong_to_chuc_hoi_thao_giai_phap_tang_toc_la_1.jpg" alt="Giải pháp tăng tốc" class="w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent p-6 flex flex-col justify-end">
+                        <span class="text-xs font-bold text-white bg-pink-600 px-2.5 py-1 rounded w-max mb-3 uppercase tracking-wider">Diễn đàn</span>
+                        <h4 class="text-white font-bold text-lg mb-1 leading-snug">Giải pháp tăng tốc phát triển kinh tế số địa phương</h4>
+                        <a href="#" class="text-gray-300 text-sm hover:text-white mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Xem hồ sơ <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8 – CASE STUDY -->
+    <section id="case-study" class="py-20 bg-brand-gray border-t border-gray-200">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-serif font-bold text-brand-dark mb-4">Dự án đã triển khai</h3>
+                <p class="text-gray-600">Những câu chuyện thành công từ sự cộng tác chặt chẽ.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Case 1" class="w-full h-40 object-cover">
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-gray-500 uppercase mb-2">Truyền thông BĐS</div>
+                        <h4 class="font-bold text-lg text-brand-dark mb-3">Ra mắt Khu đô thị Xanh</h4>
+                        <p class="text-sm text-gray-600 mb-4">Đồng hành cùng Tập đoàn Hưng Minh lan tỏa dự án qua chuỗi bài E-magazine, Banner và Video.</p>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-gray-500">Lượt tiếp cận</span>
+                                <span class="text-sm font-bold text-brand-red">1.2 Triệu+</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Tương tác MXH</span>
+                                <span class="text-sm font-bold text-brand-dark">12.000+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Case 2 -->
+                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1542621334-a2542d773e41?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Case 2" class="w-full h-40 object-cover">
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-gray-500 uppercase mb-2">Đồng hành Địa phương</div>
+                        <h4 class="font-bold text-lg text-brand-dark mb-3">Diễn đàn Kinh tế Tỉnh</h4>
+                        <p class="text-sm text-gray-600 mb-4">Tổ chức và truyền thông cho Hội nghị Xúc tiến đầu tư của UBND Tỉnh Bình An.</p>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-gray-500">Đại biểu tham dự</span>
+                                <span class="text-sm font-bold text-brand-red">300+</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Lượt hiển thị PR</span>
+                                <span class="text-sm font-bold text-brand-dark">2 Triệu+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Case 3 -->
+                <div class="bg-white rounded-xl overflow-hidden border border-gray-200 shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Case 3" class="w-full h-40 object-cover">
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-gray-500 uppercase mb-2">Trách nhiệm Xã hội (CSR)</div>
+                        <h4 class="font-bold text-lg text-brand-dark mb-3">Tết ấm cho công nhân</h4>
+                        <p class="text-sm text-gray-600 mb-4">Phối hợp cùng An Phúc Holdings lan tỏa hoạt động thiện nguyện qua phóng sự ảnh và clip Social.</p>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs text-gray-500">Lượt xem Video</span>
+                                <span class="text-sm font-bold text-brand-red">50.000+</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Đánh giá MXH</span>
+                                <span class="text-sm font-bold text-brand-dark">Tích cực 98%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9 – MEDIA KIT -->
+    <section id="media-kit" class="py-20 bg-brand-dark">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 text-white">
+                    <h3 class="text-3xl lg:text-4xl font-serif font-bold mb-6">Nhận hồ sơ năng lực & Báo giá hợp tác mới nhất</h3>
+                    <p class="text-gray-300 mb-8 leading-relaxed">
+                        Tải bộ tài liệu giới thiệu chi tiết năng lực truyền thông, nhóm sản phẩm hiển thị, PR, Truyền hình, định dạng hợp tác đa nền tảng và các gói đề xuất dành cho doanh nghiệp, tổ chức, địa phương.
+                    </p>
+                    <div class="bg-white/10 p-6 rounded-xl border border-white/20 backdrop-blur-sm">
+                        <form id="media-kit-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" id="media-name" placeholder="Họ và tên *" class="w-full px-4 py-2.5 rounded bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-red border border-transparent transition">
+                                <input type="text" id="media-company" placeholder="Tên Đơn vị *" class="w-full px-4 py-2.5 rounded bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-red border border-transparent transition">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="email" id="media-email" placeholder="Email liên hệ *" class="w-full px-4 py-2.5 rounded bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-red border border-transparent transition">
+                                <input type="tel" id="media-phone" placeholder="Số điện thoại *" class="w-full px-4 py-2.5 rounded bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-red border border-transparent transition">
+                            </div>
+                            <select id="media-needs" class="w-full px-4 py-2.5 rounded bg-white text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-red border border-transparent transition">
+                                <option value="">Nhu cầu hợp tác (PR, Banner, Sự kiện...)</option>
+                                <option value="pr">Bài viết PR & Native Ads</option>
+                                <option value="banner">Quảng cáo Banner hiển thị</option>
+                                <option value="video">Talkshow & Media truyền hình</option>
+                                <option value="social">Mạng xã hội (Facebook/TikTok/Youtube)</option>
+                                <option value="event">Đồng hành Tổ chức Sự kiện/Hội thảo</option>
+                                <option value="other">Các gói hợp tác chiến lược khác</option>
+                            </select>
+                            <button type="submit" class="w-full bg-brand-red text-white font-bold py-3 rounded hover:bg-red-700 transition duration-300 shadow-md">Nhận tài liệu ngay</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Media Kit Mockup" class="rounded-xl shadow-2xl opacity-90 border-4 border-gray-800">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10 – QUY TRÌNH HỢP TÁC -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-serif font-bold text-brand-dark mb-4">Quy trình Hợp tác</h3>
+                <p class="text-gray-600">Nhanh chóng, minh bạch và chuyên nghiệp.</p>
+            </div>
+
+            <div class="relative max-w-5xl mx-auto">
+                <!-- Line -->
+                <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gray-200 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-white border-2 border-brand-red rounded-full flex items-center justify-center text-brand-red text-2xl mb-4 shadow-sm"><i class="fa-solid fa-headset"></i></div>
+                        <h4 class="font-bold text-brand-dark mb-2">1. Tiếp nhận</h4>
+                        <p class="text-xs text-gray-500">Nhận brief & nhu cầu từ khách hàng</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-white border-2 border-brand-red rounded-full flex items-center justify-center text-brand-red text-2xl mb-4 shadow-sm"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h4 class="font-bold text-brand-dark mb-2">2. Tư vấn</h4>
+                        <p class="text-xs text-gray-500">Đề xuất giải pháp và định dạng</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-white border-2 border-brand-red rounded-full flex items-center justify-center text-brand-red text-2xl mb-4 shadow-sm"><i class="fa-solid fa-file-signature"></i></div>
+                        <h4 class="font-bold text-brand-dark mb-2">3. Báo giá & Ký</h4>
+                        <p class="text-xs text-gray-500">Thống nhất kế hoạch và hợp đồng</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-white border-2 border-brand-red rounded-full flex items-center justify-center text-brand-red text-2xl mb-4 shadow-sm"><i class="fa-solid fa-rocket"></i></div>
+                        <h4 class="font-bold text-brand-dark mb-2">4. Triển khai</h4>
+                        <p class="text-xs text-gray-500">Sản xuất nội dung và chạy chiến dịch</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto bg-white border-2 border-brand-red rounded-full flex items-center justify-center text-brand-red text-2xl mb-4 shadow-sm"><i class="fa-solid fa-chart-line"></i></div>
+                        <h4 class="font-bold text-brand-dark mb-2">5. Báo cáo</h4>
+                        <p class="text-xs text-gray-500">Nghiệm thu, đo lường & đánh giá</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11 – ĐỐI TÁC TIÊU BIỂU -->
+    <section class="py-20 bg-brand-gray border-y border-gray-200">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Đồng hành phát triển</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-4">Đối tác & Đơn vị từng đồng hành</h3>
+                <p class="text-gray-600 text-lg">Mạng lưới kết nối rộng khắp với các tổ chức tài chính, tập đoàn nhà nước và doanh nghiệp tư nhân hàng đầu Việt Nam.</p>
+            </div>
+
+            <!-- 1. HỆ THỐNG NGÂN HÀNG ĐỐI TÁC -->
+            <div class="mb-14">
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest text-center mb-6">Hệ thống Ngân hàng Đối tác</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 md:gap-6 justify-items-center items-center">
+                    <!-- Vietcombank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 14L12 26" stroke="#00A859" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 6L14 14L22 22" stroke="#00A859" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#1F2937">Vietcombank</text>
+                        </svg>
+                    </div>
+                    <!-- BIDV -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="12" fill="#0054A6"/>
+                            <path d="M14 8L16 13H21L17 16L18 21L14 18L10 21L11 16L7 13H12L14 8Z" fill="#ED1C24"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="16" fill="#0054A6">BIDV</text>
+                        </svg>
+                    </div>
+                    <!-- VietinBank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="11" stroke="#0054A6" stroke-width="3"/>
+                            <rect x="9" y="11" width="10" height="10" stroke="#ED1C24" stroke-width="3" fill="none"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="15" fill="#0054A6">Vietin<span style="color:#ED1C24">Bank</span></text>
+                        </svg>
+                    </div>
+                    <!-- Agribank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="24" height="24" rx="3" fill="#8B1E0F"/>
+                            <path d="M8 20L11 12L14 20" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="9" y1="17" x2="13" y2="17" stroke="#FFD700" stroke-width="2"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#8B1E0F">Agribank</text>
+                        </svg>
+                    </div>
+                    <!-- Techcombank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="24" height="24" fill="#ED1C24"/>
+                            <rect x="8" y="10" width="12" height="12" fill="#FFFFFF"/>
+                            <rect x="12" y="14" width="4" height="4" fill="#ED1C24"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="14" fill="#1F2937">Techcombank</text>
+                        </svg>
+                    </div>
+                    <!-- VPBank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 6C10 12 10 20 14 26C18 20 18 12 14 6Z" fill="#00A859"/>
+                            <path d="M18 10C22 14 22 18 18 22" stroke="#ED1C24" stroke-width="3" stroke-linecap="round"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="16" fill="#00A859">VP<span style="color:#1F2937">Bank</span></text>
+                        </svg>
+                    </div>
+                    <!-- MBBank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 22V10L9 16L14 10V22" stroke="#0054A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 10H23C25 10 26 11 26 13C26 15 25 16 23 16C25 16 26 17 26 19C26 21 25 22 23 22H18V10Z" stroke="#ED1C24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="2" fill="#0054A6"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="14" fill="#0054A6">MB BANK</text>
+                        </svg>
+                    </div>
+                    <!-- ACB -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 100 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="2" y="22" font-family="sans-serif" font-weight="black" font-size="20" fill="#0054A6">ACB</text>
+                            <path d="M50 16C65 10 75 16 85 22" stroke="#0072BC" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <!-- Sacombank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="10" stroke="#0072BC" stroke-width="3"/>
+                            <circle cx="20" cy="16" r="6" stroke="#F58220" stroke-width="2"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="15" fill="#0072BC">Sacombank</text>
+                        </svg>
+                    </div>
+                    <!-- HDBank -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="10" fill="#F58220"/>
+                            <path d="M10 16H18M14 12V20" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="16" fill="#F58220"><span style="color:#ED1C24">HD</span>Bank</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TẬP ĐOÀN NHÀ NƯỚC ĐỒNG HÀNH -->
+            <div class="mb-14">
+                <h4 class="text-xs font-bold text-gray-400 tracking-widest uppercase text-center mb-6">Tập đoàn Nhà nước lớn nhất</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 md:gap-6 justify-items-center items-center">
+                    <!-- Viettel -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="16" cy="16" rx="14" ry="10" fill="#ED1C24"/>
+                            <ellipse cx="16" cy="16" rx="10" ry="7" fill="#FFFFFF"/>
+                            <text x="36" y="22" font-family="sans-serif" font-weight="black" font-size="15" fill="#ED1C24">viettel</text>
+                        </svg>
+                    </div>
+                    <!-- EVN -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 22L12 6L14 14L22 10L16 26" stroke="#0054A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="28" y="22" font-family="sans-serif" font-weight="black" font-size="18" fill="#0054A6">EVN</text>
+                        </svg>
+                    </div>
+                    <!-- PVN -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 22C4 10 14 4 20 16C20 24 10 26 4 22Z" fill="#0072BC"/>
+                            <path d="M12 14L16 6L20 14" stroke="#ED1C24" stroke-width="2"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#0072BC">PVN</text>
+                        </svg>
+                    </div>
+                    <!-- VNPT -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="16" cy="16" r="12" fill="#0072BC"/>
+                            <path d="M10 16C12 10 20 10 22 16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <text x="36" y="22" font-family="sans-serif" font-weight="black" font-size="16" fill="#0072BC">VNPT</text>
+                        </svg>
+                    </div>
+                    <!-- Petrolimex -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="24" height="24" rx="4" fill="#F58220"/>
+                            <path d="M14 8V24" stroke="#0054A6" stroke-width="4"/>
+                            <circle cx="14" cy="16" r="4" fill="#FFFFFF"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#0054A6">Petrolimex</text>
+                        </svg>
+                    </div>
+                    <!-- Vietnam Airlines -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 6C14 12 8 18 2 22C10 22 18 16 22 12C20 18 22 22 26 22C20 16 16 10 14 6Z" fill="#D4AF37"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="12" fill="#002D62">Vietnam Airlines</text>
+                        </svg>
+                    </div>
+                    <!-- TKV (Vinacomin) -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="14,4 18,14 28,14 20,20 23,30 14,24 5,30 8,20 0,20 10,14" fill="#0054A6"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="16" fill="#0054A6">TKV</text>
+                        </svg>
+                    </div>
+                    <!-- MobiFone -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="2" y="22" font-family="sans-serif" font-weight="black" font-size="18" fill="#0072BC">mobi<span style="color:#ED1C24">fone</span></text>
+                        </svg>
+                    </div>
+                    <!-- VRG -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="10" fill="#00A859"/>
+                            <path d="M10 16C12 12 16 12 18 16" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="30" y="22" font-family="sans-serif" font-weight="bold" font-size="16" fill="#00A859">VRG</text>
+                        </svg>
+                    </div>
+                    <!-- Vinatex -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="24" height="24" rx="12" stroke="#0072BC" stroke-width="3"/>
+                            <line x1="8" y1="16" x2="20" y2="16" stroke="#00A859" stroke-width="3"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#0072BC">VINATEX</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. KHỐI DOANH NGHIỆP TƯ NHÂN -->
+            <div>
+                <h4 class="text-xs font-bold text-gray-400 tracking-widest uppercase text-center mb-6">Doanh nghiệp Tư nhân lớn nhất</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 md:gap-6 justify-items-center items-center">
+                    <!-- Vingroup -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="11" fill="#ED1C24"/>
+                            <path d="M8 12L14 20L20 12" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="15" fill="#ED1C24">VINGROUP</text>
+                        </svg>
+                    </div>
+                    <!-- Sun Group -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="16" r="10" fill="#FFD700"/>
+                            <path d="M6 16C6 11 11 6 16 6" stroke="#ED1C24" stroke-width="2"/>
+                            <text x="30" y="22" font-family="sans-serif" font-weight="black" font-size="14" fill="#ED1C24">SUN GROUP</text>
+                        </svg>
+                    </div>
+                    <!-- Masan -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="2" y="22" font-family="sans-serif" font-weight="black" font-size="18" fill="#1F2937">masan</text>
+                            <circle cx="70" cy="14" r="5" fill="#FFD700"/>
+                        </svg>
+                    </div>
+                    <!-- Hòa Phát -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="4,24 12,6 20,24" fill="#0054A6"/>
+                            <polygon points="12,24 16,15 20,24" fill="#ED1C24"/>
+                            <text x="28" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#0054A6">HOA PHAT</text>
+                        </svg>
+                    </div>
+                    <!-- FPT -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 100 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="2" y="22" font-family="sans-serif" font-weight="black" font-size="22" fill="#F58220">F<span style="color:#0072BC">P</span><span style="color:#00A859">T</span></text>
+                        </svg>
+                    </div>
+                    <!-- THACO -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="6" width="24" height="20" rx="3" fill="#0054A6"/>
+                            <circle cx="14" cy="16" r="6" fill="#FFFFFF"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="black" font-size="16" fill="#0054A6">THACO</text>
+                        </svg>
+                    </div>
+                    <!-- Vinamilk -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="16" cy="16" r="11" fill="#0054A6"/>
+                            <path d="M12 12H16V20" stroke="#FFFFFF" stroke-width="2"/>
+                            <text x="34" y="22" font-family="sans-serif" font-weight="black" font-size="14" fill="#0054A6">VINAMILK</text>
+                        </svg>
+                    </div>
+                    <!-- Novaland -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 130 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="6" width="10" height="10" fill="#0054A6"/>
+                            <rect x="16" y="16" width="10" height="10" fill="#F58220"/>
+                            <text x="32" y="22" font-family="sans-serif" font-weight="bold" font-size="14" fill="#1F2937">NOVALAND</text>
+                        </svg>
+                    </div>
+                    <!-- TH true milk -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="2" y="22" font-family="sans-serif" font-weight="black" font-size="20" fill="#0072BC">TH</text>
+                            <path d="M32 10C35 6 42 6 44 10" stroke="#00A859" stroke-width="2"/>
+                            <text x="32" y="24" font-family="sans-serif" font-weight="bold" font-size="8" fill="#0072BC">true milk</text>
+                        </svg>
+                    </div>
+                    <!-- T&T Group -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-gray-100 flex items-center justify-center h-16 w-full max-w-[160px] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300">
+                        <svg class="h-8 w-auto" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <text x="2" y="22" font-family="sans-serif" font-weight="black" font-size="20" fill="#F58220">T&T</text>
+                            <text x="46" y="22" font-family="sans-serif" font-weight="bold" font-size="12" fill="#1F2937">Group</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 12 – LIÊN HỆ -->
+    <section id="lien-he" class="py-20 bg-white">
+        <div class="container mx-auto px-4 lg:px-8 max-w-6xl">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 flex flex-col md:flex-row">
+                <div class="md:w-5/12 bg-gray-50 p-10 flex flex-col justify-center border-r border-gray-100">
+                    <h3 class="text-2xl font-serif font-bold text-brand-dark mb-4">Trung tâm Hợp tác Truyền thông</h3>
+                    <p class="text-gray-600 mb-8 text-sm">Sẵn sàng đồng hành cùng Quý đối tác trong các chiến dịch truyền thông hiệu quả, chuyên nghiệp và có sức lan tỏa rộng rãi.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-red text-xl"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h5 class="font-bold text-brand-dark text-sm">Địa chỉ trụ sở</h5>
+                                <p class="text-gray-600 text-sm">6 Phạm Văn Bạch, Yên Hòa, Cầu Giấy, Hà Nội</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-red text-xl"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h5 class="font-bold text-brand-dark text-sm">Hotline liên hệ</h5>
+                                <p class="text-gray-600 text-sm">024 3 999 8888</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-red text-xl"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h5 class="font-bold text-brand-dark text-sm">Email</h5>
+                                <p class="text-gray-600 text-sm">hoptactruyenthong@laodong.vn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-7/12 p-10 bg-white">
+                    <h4 class="text-xl font-bold text-brand-dark mb-6">Gửi Yêu Cầu Hợp Tác</h4>
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold text-gray-600 mb-1">Họ và tên *</label>
+                                <input type="text" id="contact-name" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-red transition">
+                            </div>
+                            <div>
+                                <label for="contact-company" class="block text-xs font-semibold text-gray-600 mb-1">Tên Đơn vị/Tổ chức *</label>
+                                <input type="text" id="contact-company" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-red transition">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-email" class="block text-xs font-semibold text-gray-600 mb-1">Email *</label>
+                                <input type="email" id="contact-email" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-red transition">
+                            </div>
+                            <div>
+                                <label for="contact-phone" class="block text-xs font-semibold text-gray-600 mb-1">Số điện thoại *</label>
+                                <input type="tel" id="contact-phone" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-red transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="contact-message" class="block text-xs font-semibold text-gray-600 mb-1">Nội dung nhu cầu *</label>
+                            <textarea id="contact-message" rows="4" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand-red transition" placeholder="Mô tả tóm tắt mục tiêu chiến dịch hoặc gói sản phẩm quý vị quan tâm..."></textarea>
+                        </div>
+                        <button type="submit" class="bg-brand-red text-white font-bold py-3 px-6 rounded hover:bg-red-700 transition duration-300 w-full md:w-auto shadow-md">Gửi yêu cầu hợp tác</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 13 – FOOTER -->
+    <footer class="bg-brand-dark border-t border-gray-800 py-10">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 border-b border-gray-800 pb-8 mb-8">
+                <div>
+                    <img src="images/logo_laodong.png" alt="Báo Lao Động" class="h-10 bg-white p-1.5 rounded mb-3 w-auto object-contain">
+                    <p class="text-gray-400 text-sm max-w-md">Cổng thông tin giới thiệu năng lực hợp tác truyền thông chính thức của Báo Lao Động. Trực thuộc Tổng Liên đoàn Lao động Việt Nam.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-red hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-red hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-red hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <div class="flex gap-4 mb-4 md:mb-0">
+                    <a href="#" class="hover:text-gray-300 transition">Giới thiệu</a>
+                    <a href="#" class="hover:text-gray-300 transition">Sản phẩm</a>
+                    <a href="#" class="hover:text-gray-300 transition">Sự kiện</a>
+                    <a href="#" class="hover:text-gray-300 transition">Media Kit</a>
+                </div>
+                <p>&copy; 2026 Báo Lao Động. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="fixed bottom-6 right-6 z-40 bg-brand-red text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 pointer-events-none hover:bg-red-700 hover:scale-110 transition duration-300" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full px-4"></div>
+
+    <script>
+        // 1. Mobile Menu Drawer Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileLinks = mobileMenuDrawer.querySelectorAll('nav a');
+
+        function openMenu() {
+            mobileMenuDrawer.classList.remove('translate-x-full');
+            mobileMenuDrawer.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeMenu() {
+            mobileMenuDrawer.classList.add('translate-x-full');
+            mobileMenuDrawer.setAttribute('aria-hidden', 'true');
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        mobileMenuClose.addEventListener('click', closeMenu);
+        
+        // Close menu when clicking on backdrop
+        mobileMenuDrawer.addEventListener('click', (e) => {
+            if (e.target === mobileMenuDrawer) closeMenu();
+        });
+
+        // Close menu when clicking any link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // 2. Events Carousel Slider Logic
+        const eventsSlider = document.getElementById('events-slider');
+        const sliderPrevBtn = document.getElementById('slider-prev-btn');
+        const sliderNextBtn = document.getElementById('slider-next-btn');
+
+        if (eventsSlider && sliderPrevBtn && sliderNextBtn) {
+            const scrollAmount = 364; // card width (340px) + gap (24px)
+            
+            sliderPrevBtn.addEventListener('click', () => {
+                eventsSlider.scrollBy({
+                    left: -scrollAmount,
+                    behavior: 'smooth'
+                });
+            });
+
+            sliderNextBtn.addEventListener('click', () => {
+                eventsSlider.scrollBy({
+                    left: scrollAmount,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // 3. Scroll to Top Button Logic
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 4. Custom Toast Notifications
+        const toastContainer = document.getElementById('toast-container');
+
+        function showToast(type, title, message) {
+            const toast = document.createElement('div');
+            toast.className = `flex gap-3 p-4 rounded-xl border backdrop-blur-md shadow-lg transform translate-y-2 opacity-0 transition-all duration-300 ease-out ${
+                type === 'success' 
+                ? 'bg-white/95 border-green-200 text-gray-800' 
+                : 'bg-white/95 border-red-200 text-gray-800'
+            }`;
+
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-circle-check text-green-500 text-xl mt-0.5"></i>' 
+                : '<i class="fa-solid fa-circle-exclamation text-brand-red text-xl mt-0.5"></i>';
+
+            toast.innerHTML = `
+                <div class="flex-shrink-0">${icon}</div>
+                <div class="flex-grow">
+                    <h5 class="font-bold text-sm text-gray-900">${title}</h5>
+                    <p class="text-xs text-gray-600 mt-1 leading-relaxed">${message}</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600 self-start focus:outline-none" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark text-sm"></i></button>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Auto dismiss after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Helper for validation styling
+        function markInvalid(input) {
+            input.classList.remove('border-transparent', 'border-gray-300');
+            input.classList.add('border-brand-red', 'ring-1', 'ring-brand-red');
+        }
+
+        function markValid(input) {
+            input.classList.remove('border-brand-red', 'ring-1', 'ring-brand-red');
+            if (input.tagName === 'INPUT' && input.classList.contains('border')) {
+                input.classList.add('border-gray-300');
+            } else {
+                input.classList.add('border-transparent');
+            }
+        }
+
+        // Setup input validation reset
+        const allInputs = document.querySelectorAll('#media-kit-form input, #media-kit-form select, #contact-form input, #contact-form textarea');
+        allInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.value.trim() !== '') {
+                    markValid(input);
+                }
+            });
+            if (input.tagName === 'SELECT') {
+                input.addEventListener('change', () => {
+                    if (input.value !== '') {
+                        markValid(input);
+                    }
+                });
+            }
+        });
+
+        // Email validation helper
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Phone validation helper
+        function isValidPhone(phone) {
+            return /^[0-9]{10,11}$/.test(phone.replace(/[\s.-]/g, ''));
+        }
+
+        // 5. Media Kit Form Submit Handling
+        const mediaKitForm = document.getElementById('media-kit-form');
+        mediaKitForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('media-name');
+            const companyInput = document.getElementById('media-company');
+            const emailInput = document.getElementById('media-email');
+            const phoneInput = document.getElementById('media-phone');
+            const needsSelect = document.getElementById('media-needs');
+
+            let isValid = true;
+
+            if (nameInput.value.trim() === '') {
+                markInvalid(nameInput);
+                isValid = false;
+            }
+            if (companyInput.value.trim() === '') {
+                markInvalid(companyInput);
+                isValid = false;
+            }
+            if (!isValidEmail(emailInput.value.trim())) {
+                markInvalid(emailInput);
+                isValid = false;
+            }
+            if (!isValidPhone(phoneInput.value.trim())) {
+                markInvalid(phoneInput);
+                isValid = false;
+            }
+            if (needsSelect.value === '') {
+                markInvalid(needsSelect);
+                isValid = false;
+            }
+
+            if (!isValid) {
+                showToast('error', 'Lỗi nhập liệu', 'Vui lòng điền đầy đủ và đúng định dạng các trường bắt buộc (*).');
+                return;
+            }
+
+            // Success action
+            showToast('success', 'Gửi yêu cầu thành công!', 'Tài liệu Media Kit & Báo giá 2026 đang được gửi tới email ' + emailInput.value.trim() + '.');
+            mediaKitForm.reset();
+        });
+
+        // 6. Contact Form Submit Handling
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('contact-name');
+            const companyInput = document.getElementById('contact-company');
+            const emailInput = document.getElementById('contact-email');
+            const phoneInput = document.getElementById('contact-phone');
+            const messageInput = document.getElementById('contact-message');
+
+            let isValid = true;
+
+            if (nameInput.value.trim() === '') {
+                markInvalid(nameInput);
+                isValid = false;
+            }
+            if (companyInput.value.trim() === '') {
+                markInvalid(companyInput);
+                isValid = false;
+            }
+            if (!isValidEmail(emailInput.value.trim())) {
+                markInvalid(emailInput);
+                isValid = false;
+            }
+            if (!isValidPhone(phoneInput.value.trim())) {
+                markInvalid(phoneInput);
+                isValid = false;
+            }
+            if (messageInput.value.trim() === '') {
+                markInvalid(messageInput);
+                isValid = false;
+            }
+
+            if (!isValid) {
+                showToast('error', 'Lỗi nhập liệu', 'Vui lòng kiểm tra lại thông tin và nhập đầy đủ các trường yêu cầu (*).');
+                return;
+            }
+
+            // Success action
+            showToast('success', 'Đã tiếp nhận yêu cầu!', 'Cảm ơn ' + nameInput.value.trim() + '. Đội ngũ Báo Lao Động sẽ phản hồi trong thời gian sớm nhất.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
